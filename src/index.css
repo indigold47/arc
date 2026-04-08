@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* Persephone — Deep Indigo */
+  --color-persephone-50: #EEF2FF;
+  --color-persephone-100: #E0E7FF;
+  --color-persephone-200: #C7D2FE;
+  --color-persephone-300: #A5B4FC;
+  --color-persephone-400: #818CF8;
+  --color-persephone-500: #6366F1;
+  --color-persephone-600: #4F46E5;
+  --color-persephone-700: #4338CA;
+  --color-persephone-800: #3730A3;
+  --color-persephone-900: #312E81;
+  --color-persephone-950: #1E1B4B;
+
+  /* Artemis — Emerald */
+  --color-artemis-50: #ECFDF5;
+  --color-artemis-100: #D1FAE5;
+  --color-artemis-200: #A7F3D0;
+  --color-artemis-300: #6EE7B7;
+  --color-artemis-400: #34D399;
+  --color-artemis-500: #10B981;
+  --color-artemis-600: #059669;
+  --color-artemis-700: #047857;
+  --color-artemis-800: #065F46;
+  --color-artemis-900: #064E3B;
+  --color-artemis-950: #022C22;
+
+  /* Aphrodite — Warm Rose */
+  --color-aphrodite-50: #FFF1F2;
+  --color-aphrodite-100: #FFE4E6;
+  --color-aphrodite-200: #FECDD3;
+  --color-aphrodite-300: #FDA4AF;
+  --color-aphrodite-400: #FB7185;
+  --color-aphrodite-500: #F43F5E;
+  --color-aphrodite-600: #E11D48;
+  --color-aphrodite-700: #BE123C;
+  --color-aphrodite-800: #9F1239;
+  --color-aphrodite-900: #881337;
+  --color-aphrodite-950: #4C0519;
+
+  /* Hecate — Violet */
+  --color-hecate-50: #F5F3FF;
+  --color-hecate-100: #EDE9FE;
+  --color-hecate-200: #DDD6FE;
+  --color-hecate-300: #C4B5FD;
+  --color-hecate-400: #A78BFA;
+  --color-hecate-500: #8B5CF6;
+  --color-hecate-600: #7C3AED;
+  --color-hecate-700: #6D28D9;
+  --color-hecate-800: #5B21B6;
+  --color-hecate-900: #4C1D95;
+  --color-hecate-950: #2E1065;
+
+  /* Fonts */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: #FAFAF9;
+  color: #1C1917;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3D1;
+  border-radius: 2px;
+}
+
+/* Prevent overscroll bounce on iOS */
+html {
+  overscroll-behavior: none;
+}
