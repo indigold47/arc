@@ -6,9 +6,10 @@ import { PageWrapper } from '@/components/shared/page-wrapper'
 import { ArchetypeCard } from '@/components/home/ArchetypeCard'
 import { PlaceholderCards } from '@/components/home/PlaceholderCard'
 import { LogPeriodModal } from '@/components/home/LogPeriodModal'
+import { StaleCycleBanner } from '@/components/home/StaleCycleBanner'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/useAuth'
-import { useArchetypeEngine } from '@/hooks/useArchetypeEngine'
+import { useArchetypeEngine, isCycleStale } from '@/hooks/useArchetypeEngine'
 
 export default function Home() {
   const { userProfile } = useAuth()
@@ -16,6 +17,11 @@ export default function Home() {
   const [periodModalOpen, setPeriodModalOpen] = useState(false)
 
   const isCycleMode = userProfile?.rhythmMode === 'cycle'
+  const showStaleBanner =
+    isCycleMode &&
+    userProfile?.lastPeriodStart &&
+    userProfile?.cycleLength &&
+    isCycleStale(userProfile.lastPeriodStart.toDate(), userProfile.cycleLength)
 
   return (
     <PageWrapper gradient={archetype.phaseGradient}>
@@ -33,6 +39,11 @@ export default function Home() {
       </div>
 
       <div className="space-y-4">
+        {/* Stale cycle warning */}
+        {showStaleBanner && (
+          <StaleCycleBanner onLogPeriod={() => setPeriodModalOpen(true)} />
+        )}
+
         {/* Main archetype card */}
         <ArchetypeCard archetype={archetype} />
 
