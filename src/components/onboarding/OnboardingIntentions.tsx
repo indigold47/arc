@@ -102,8 +102,8 @@ export function OnboardingIntentions({ selected, onChange, onNext, onBack }: Pro
         </div>
       )}
 
-      <div className="flex gap-3">
-        <Button variant="ghost" onClick={onBack} className="flex-1">
+      <div className="flex gap-3 mt-4 lg:mt-8">
+        <Button variant="secondary" onClick={onBack} className="flex-1">
           Back
         </Button>
         <Button
